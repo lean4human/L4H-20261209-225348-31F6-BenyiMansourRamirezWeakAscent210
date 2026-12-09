@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225348-31F6-BenyiMansourRamirezWeakAscent210",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $w_{210}(n)$ be the number of length-$n$ weak ascent sequences avoiding the pattern $210$. Prove that $w_{210}(n)$ is the $n$-th semi-Baxter number (OEIS A117106, indexed from $0$). Equivalently, prove that for every $n\\ge 0$, $w_{210}(n)$ equals the number of permutations of $[n]=\\{1,\\ldots,n\\}$ avoiding the vincular pattern $2\\!-\\!41\\!-\\!3$.",
+          "title": "Bényi–Mansour–Ramírez Conjecture 3.1 on 210-avoiding weak ascent sequences and the semi-Baxter numbers",
+          "value": "The identity gives a semi-Baxter enumeration for a class defined by avoiding a decreasing subsequence of length three."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n\\ge 0$，设 $w_{210}(n)$ 为长度为 $n$ 且规避模式 $210$ 的弱上升序列个数。证明 $w_{210}(n)$ 等于半巴克斯特数列（OEIS A117106，从 $0$ 开始编号）的第 $n$ 项。等价地，证明对每个 $n\\ge 0$，$w_{210}(n)$ 等于集合 $[n]=\\{1,\\ldots,n\\}$ 上规避带相邻约束的模式 $2\\!-\\!41\\!-\\!3$ 的排列个数。",
+          "title": "Bényi–Mansour–Ramírez 猜想 3.1：规避 210 的弱上升序列与半巴克斯特数",
+          "value": "该等式把规避长度为三的严格递减子序列的弱上升序列计数与半巴克斯特数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Beáta Bényi",
+          "Toufik Mansour",
+          "José L. Ramírez"
+        ],
+        "locator": "§3, Conjecture 3.1, p. 15, and the following sentence giving the permutation interpretation of A117106. §1, pp. 1–2. Page 1 defines weak ascents and weak ascent sequences, including the empty word. Page 2 defines pattern avoidance and the counts w_p(n).",
+        "path": "README.md",
+        "prior_credit": "Bényi, Mansour and Ramírez posed Conjecture 3.1 and reported initial counts in Table 2. The fixed TrureTuring result proves the cardinality identity for all lengths, including zero.",
+        "revision": "c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
+        "sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f"
+      },
+      "state": "preparing",
+      "target_digest": "515dc40476f1aacb1f0db5efcc251e5f5aa916297bfcc9edbb91f1850e16c4e9"
+    }
+  }
 }
