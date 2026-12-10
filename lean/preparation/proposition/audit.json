@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At lengths zero and one the zip is empty, giving the count zero required by the definition.",
+      "clause": "weak-ascent-statistic",
+      "conclusion": "The length of the filtered zip equals the number of adjacent weakly increasing pairs.",
+      "definitions": "Zipping the list with its tail pairs each item with its successor. Filtering by ≤ retains exactly the weak ascents, including equality.",
+      "dependencies": "The implementation uses finite lists, zip, tail, filter, length and the natural-number comparison.",
+      "hypotheses": "The word consists of natural-number entries, matching the nonnegative alphabet in the source.",
+      "nonvacuity": "The pair in the list [0,0] is retained, demonstrating that the weak comparison includes equality.",
+      "quantifiers": "The count includes every adjacent pair of a given finite word, once for each valid successor position.",
+      "scope_and_credit": "The authors define the weak ascent statistic in §1 p. 1, paper.txt lines 40–43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list has no indices to test. The length-one case permits exactly the list [0].",
+      "clause": "weak-ascent-condition",
+      "conclusion": "IsWeakAscent expresses precisely the initial-entry and preceding-prefix conditions of a weak ascent sequence.",
+      "definitions": "List ℕ gives the natural-number alphabet. The first entry has bound zero and every following entry has bound 1 + wasc of the preceding prefix e.take i.",
+      "dependencies": "This uses the weak ascent statistic, take for the prefix and guarded getD for list access. Every tested index is in range.",
+      "hypotheses": "A nonempty sequence must start with zero because its natural-number first entry is at most zero. Subsequent entries obey the inclusive upper bound.",
+      "nonvacuity": "The all-zero sequence satisfies the bound at every position and exists for every natural-number length.",
+      "quantifiers": "Every zero-based i < e.length is tested. Index zero is the source position one, and positive i corresponds to source position i+1.",
+      "scope_and_credit": "The weak ascent sequence definition and the empty-word convention come from §1 p. 1, paper.txt lines 40–44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below three cannot furnish such indices. No out-of-range default value can affect the occurrence test.",
+      "clause": "classical-210",
+      "conclusion": "Contains210 is true precisely when the list contains a strictly decreasing subsequence of length three.",
+      "definitions": "Order-isomorphism to 210 is strict decrease along the three selected positions. Lean compares the third below the second and the second below the first.",
+      "dependencies": "The occurrence test uses bounded natural-number list access and strict order comparisons.",
+      "hypotheses": "All indices are in range by the strict index inequalities. The selected positions may have gaps, as required for a classical subsequence pattern.",
+      "nonvacuity": "A list of equal entries does not satisfy the strict inequalities and therefore avoids 210.",
+      "quantifiers": "The existential quantifies three natural-number positions with i < j < k < e.length, equivalent to the increasing one-based positions.",
+      "scope_and_credit": "The general definition of order-isomorphic subsequences and avoidance is given in §1 pp. 1–2, paper.txt lines 49–60.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero, the empty list is the only member because the weak ascent and avoidance tests hold on it.",
+      "clause": "weak-avoider-set",
+      "conclusion": "The finite set cardinality is the count w_210(n) from the statement of Conjecture 3.1.",
+      "definitions": "weakAvoiders n implements the source set W_n(210) through the conjunction of length, weak ascent and negated occurrence predicates.",
+      "dependencies": "Mathlib set cardinality applies to the finite family. Finiteness follows from the weak ascent bound since a prefix has at most its length minus one adjacent pairs.",
+      "hypotheses": "Every member has exactly n entries, satisfies the weak ascent condition, and has no occurrence of the strict decreasing triple.",
+      "nonvacuity": "The all-zero list belongs at every length. Each entry is bounded by its position, so the fixed-length set is finite.",
+      "quantifiers": "For each n in ℕ, membership ranges over all natural-number lists of length exactly n.",
+      "scope_and_credit": "The paper defines W_n(p) and w_p(n) in §1 p. 2, paper.txt lines 56–60, then uses w_210(n) in Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below four no possible index tuple meets the conditions. The bounded accesses prevent default values from furnishing an occurrence.",
+      "clause": "vincular-permutation-occurrence",
+      "conclusion": "ContainsV2413 is exactly occurrence of the vincular pattern 2-41-3, with the middle two positions consecutive.",
+      "definitions": "In positional order the four entries have ranks 2, 4, 1 and 3. The undashed pair 41 requires its two positions to be adjacent.",
+      "dependencies": "The pattern test uses ordinary list access, natural-number comparisons, and addition of one to the middle index.",
+      "hypotheses": "All four accessed entries lie inside the list. The strict chain forces the complete designated relative order and the indices enforce the required adjacency.",
+      "nonvacuity": "An increasing permutation avoids this pattern because its adjacent pair cannot appear in the required descending relative order.",
+      "quantifiers": "The existential chooses i, j and k with i < j, j+1 < k, and k < p.length, thereby choosing four increasing positions including consecutive j and j+1.",
+      "scope_and_credit": "The authors name the vincular pattern 2-41-3 immediately after Conjecture 3.1 on p. 15, paper.txt line 747. The explicit inequalities unpack that notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range is empty at zero, giving only the empty permutation, which has no possible pattern occurrence.",
+      "clause": "permutation-avoider-set",
+      "conclusion": "The cardinality of permAvoiders n is the number of size-n permutations avoiding 2-41-3, the paper’s interpretation of A117106.",
+      "definitions": "List.range' 1 n lists the distinct entries 1 through n, and List.Perm requires the same multiset of entries. Negated ContainsV2413 expresses avoidance.",
+      "dependencies": "The count uses List.range', List.Perm, ContainsV2413 and Set.ncard, with the stated interpretation of A117106 supplied by the paper.",
+      "hypotheses": "Members must be permutations of the specified range and avoid every 2-41-3 occurrence. These are exactly the two membership conditions.",
+      "nonvacuity": "The increasing range list witnesses nonemptiness. The permutations of a fixed finite list form a finite family.",
+      "quantifiers": "At each n in ℕ the set contains every list satisfying the permutation condition and avoidance condition.",
+      "scope_and_credit": "Conjecture 3.1 and the immediately following sentence in §3 p. 15, paper.txt lines 746–747, give this permutation interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s empty-word convention is included by the natural-number domain and the two exact-length conditions.",
+      "clause": "empty-object-boundary",
+      "conclusion": "The two avoidance sets at zero are singleton sets of empty lists, and their respective cardinalities equal one.",
+      "definitions": "The length-zero weak sequence is the empty list, and a permutation of the empty range is likewise precisely the empty list.",
+      "dependencies": "The length and permutation conditions restrict the lists, and the guarded predicates specialize to the vacuous universal and false existential.",
+      "hypotheses": "No valid position exists in an empty list, so the bounded universal condition holds and the two existential occurrence tests fail.",
+      "nonvacuity": "Each class contains its empty list and contains no other list, giving a nonempty finite singleton at the boundary.",
+      "quantifiers": "The main quantifier includes zero, so the two set definitions also apply when the length is zero.",
+      "scope_and_credit": "The paper explicitly defines W_0 as the singleton of the empty word in §1 p. 1, paper.txt lines 43–44. The archive also specifies the empty permutation index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes zero as well as every positive length, and the empty-object case is expressed by the set definitions.",
+      "clause": "universal-semi-baxter-equality",
+      "conclusion": "The affirmative equality of the two finite counts is exactly the conjectured identity with A117106 via its stated permutation interpretation.",
+      "definitions": "The left cardinality is w_210(n) and the right cardinality is the enumeration of the specified size-n vincular pattern avoidance class.",
+      "dependencies": "The conclusion uses the local list predicates and set cardinality, with the paper identifying the permutation enumeration of A117106.",
+      "hypotheses": "Every membership restriction is included in the two locally defined sets. There are no extra assumptions on n and no additional parameters.",
+      "nonvacuity": "Both sets are nonempty for each n and finite, ensuring that Set.ncard denotes the intended combinatorial counts.",
+      "quantifiers": "The proposition universally quantifies n : ℕ, which is exactly the manuscript domain of integers n ≥ 0.",
+      "scope_and_credit": "Bényi, Mansour and Ramírez pose Conjecture 3.1 in §3 p. 15, paper.txt lines 746–747. Seven other pattern enumerations and the 012 bijection request have separate coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a26b07490544a0e6ceebeaafac0bbc9d21f747d8aa8111816e32136d7f320635",
+  "repository": "lean4human/L4H-20261209-225348-31F6-BenyiMansourRamirezWeakAscent210",
+  "reviewer_operation": "site-review-KPY5QesQPP1fB9OYcFGdneSj04UFbC5zwSrfYk4GgMk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper’s §1 pp. 1–2 specifies nonnegative words, weak ascents, the prefix bound, the first entry, the empty word, ordered subsequence occurrences, avoidance and the notation w_p(n). The §3 p. 15 conjecture asserts equality of w_210(n) and A117106, and the following sentence gives the equivalent count of permutations avoiding the vincular pattern 2-41-3. The frozen README and Lean target together express every part of this proposition: all natural-number lengths, the weak ascent condition, the strict decreasing triple, the permutation alphabet, the strict rank order with adjacent middle pair, the exclusion of occurrences, the finite cardinality equality and the zero case. Both decoded language versions have the corresponding mathematical meaning and their 50 formula occurrences match the supplied KaTeX evidence. Other pattern enumerations and the restated bijection request have distinct coordinates.",
+  "source_digest": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f",
+  "target_id": "proposition"
+}

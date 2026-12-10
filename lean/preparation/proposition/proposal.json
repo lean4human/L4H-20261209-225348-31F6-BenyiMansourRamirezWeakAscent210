@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\operatorname{wasc}$ counts adjacent pairs whose first entry is at most their second entry.",
+      "id": "weak-ascent-statistic",
+      "lean_fragment": "def BenyiMansourRamirez210.wasc (e : List ℕ) : ℕ :=\n  ((e.zip e.tail).filter fun q => q.1 ≤ q.2).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weak ascent sequence $x=(x_1,\\ldots,x_n)$ has nonnegative integer entries. If $n>0$, then $x_1=0$, and for every $2\\le i\\le n$, $x_i\\le 1+\\operatorname{wasc}(x_1,\\ldots,x_{i-1})$.",
+      "id": "weak-ascent-condition",
+      "lean_fragment": "def BenyiMansourRamirez210.IsWeakAscent (e : List ℕ) : Prop :=\n  ∀ i < e.length, e.getD i 0 ≤\n    if i = 0 then 0 else 1 + BenyiMansourRamirez210.wasc (e.take i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $210$ occurrence consists of indices $1\\le i<j<k\\le n$ with $x_i>x_j>x_k$.",
+      "id": "classical-210",
+      "lean_fragment": "def BenyiMansourRamirez210.Contains210 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD k 0 < e.getD j 0 ∧ e.getD j 0 < e.getD i 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $w_{210}(n)$ be the number of length-$n$ weak ascent sequences avoiding the pattern $210$.",
+      "id": "weak-avoider-set",
+      "lean_fragment": "def BenyiMansourRamirez210.weakAvoiders (n : ℕ) : Set (List ℕ) :=\n  {e | e.length = n ∧ BenyiMansourRamirez210.IsWeakAscent e ∧\n    ¬ BenyiMansourRamirez210.Contains210 e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $2\\!-\\!41\\!-\\!3$ occurrence in a permutation $\\pi$ consists of indices $1\\le i<j<j+1<k\\le n$ with $\\pi_{j+1}<\\pi_i<\\pi_k<\\pi_j$.",
+      "id": "vincular-permutation-occurrence",
+      "lean_fragment": "def BenyiMansourRamirez210.ContainsV2413 (p : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j + 1 < k ∧ k < p.length ∧\n    p.getD (j + 1) 0 < p.getD i 0 ∧ p.getD i 0 < p.getD k 0 ∧ p.getD k 0 < p.getD j 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, prove that for every $n\\ge 0$, $w_{210}(n)$ equals the number of permutations of $[n]=\\{1,\\ldots,n\\}$ avoiding the vincular pattern $2\\!-\\!41\\!-\\!3$.",
+      "id": "permutation-avoider-set",
+      "lean_fragment": "def BenyiMansourRamirez210.permAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ¬ BenyiMansourRamirez210.ContainsV2413 p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ the two classes each contain one empty object.",
+      "id": "empty-object-boundary",
+      "lean_fragment": "def BenyiMansourRamirez210.weakAvoiders (n : ℕ) : Set (List ℕ) :=\n  {e | e.length = n ∧ BenyiMansourRamirez210.IsWeakAscent e ∧\n    ¬ BenyiMansourRamirez210.Contains210 e}\n\n/-- Permutations of 1 through n avoiding the vincular pattern 2-41-3. -/\ndef BenyiMansourRamirez210.permAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ¬ BenyiMansourRamirez210.ContainsV2413 p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $w_{210}(n)$ be the number of length-$n$ weak ascent sequences avoiding the pattern $210$. Prove that $w_{210}(n)$ is the $n$-th semi-Baxter number (OEIS A117106, indexed from $0$). Equivalently, prove that for every $n\\ge 0$, $w_{210}(n)$ equals the number of permutations of $[n]=\\{1,\\ldots,n\\}$ avoiding the vincular pattern $2\\!-\\!41\\!-\\!3$.",
+      "id": "universal-semi-baxter-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (BenyiMansourRamirez210.weakAvoiders n).ncard =\n    (BenyiMansourRamirez210.permAvoiders n).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the conjecture as an equality of finite set cardinalities for every natural-number length, including zero. It exposes the weak ascent bound, strict relative order, permutation alphabet and middle-pair adjacency in local Lean definitions.",
+      "credit": "Beáta Bényi, Toufik Mansour and José L. Ramírez pose Conjecture 3.1 and give initial counts in Table 2 of arXiv:2309.06518v4 on p. 15. The archive registers the existing TrureTuring theorem at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The paper studies enumeration of pattern-avoiding weak ascent sequences. Conjecture 3.1 identifies the previously undetermined count for 210 with the semi-Baxter enumeration, connecting two different pattern avoidance families.",
+      "statement": "For each integer $n\\ge 0$, let $w_{210}(n)$ be the number of length-$n$ weak ascent sequences avoiding the pattern $210$. Prove that $w_{210}(n)$ is the $n$-th semi-Baxter number (OEIS A117106, indexed from $0$). Equivalently, prove that for every $n\\ge 0$, $w_{210}(n)$ equals the number of permutations of $[n]=\\{1,\\ldots,n\\}$ avoiding the vincular pattern $2\\!-\\!41\\!-\\!3$.",
+      "title": "Bényi–Mansour–Ramírez Conjecture 3.1 on 210-avoiding weak ascent sequences and the semi-Baxter numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题用两个有限集合的基数等式表达对所有自然数长度的猜想，包括长度零。局部 Lean 定义明确给出了弱上升前缀约束、严格相对次序、排列字母表和中间两项相邻的条件。",
+      "credit": "Beáta Bényi、Toufik Mansour 和 José L. Ramírez 在固定论文 arXiv:2309.06518v4 第 15 页提出猜想 3.1，并在表 2 给出初始计数。档案登记 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 的既有定理。",
+      "motivation": "原论文研究规避长度为三的模式的弱上升序列的计数问题。猜想 3.1 将尚待确定的模式 210 的计数与半巴克斯特数联系起来，建立了两类模式规避对象之间的计数关系。",
+      "statement": "对于每个整数 $n\\ge 0$，设 $w_{210}(n)$ 为长度为 $n$ 且规避模式 $210$ 的弱上升序列个数。证明 $w_{210}(n)$ 等于半巴克斯特数列（OEIS A117106，从 $0$ 开始编号）的第 $n$ 项。等价地，证明对每个 $n\\ge 0$，$w_{210}(n)$ 等于集合 $[n]=\\{1,\\ldots,n\\}$ 上规避带相邻约束的模式 $2\\!-\\!41\\!-\\!3$ 的排列个数。",
+      "title": "Bényi–Mansour–Ramírez 猜想 3.1：规避 210 的弱上升序列与半巴克斯特数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225348-31F6-BenyiMansourRamirezWeakAscent210",
+  "review_scope": {
+    "boundary_cases": "At n = 0 both sets contain only the empty list. At n = 1 the lists [0] and [1] are the respective sole members. The occurrence tests have no witnesses in lengths smaller than the patterns.",
+    "correspondence": {
+      "conclusion": "For every natural-number length, the finite cardinalities of the two avoidance sets are equal, expressing the semi-Baxter enumeration identity.",
+      "correspondence": "The source uses one-based indices and Lean uses zero-based indices. Translating positions by one preserves the bounds, the preceding prefix, the relative order and the middle-pair adjacency. The next sentence after the conjecture identifies the equivalent permutation count.",
+      "definitions": "Natural-number lists encode the source words and permutations. The local definitions give the weak ascent count and condition, the classical decreasing triple, the vincular rank and adjacency requirements, and both sets of avoiders.",
+      "hypotheses": "Each list access is bounded by its length. The weak ascent list has initial entry zero when nonempty and obeys the preceding-prefix bound. Permutations have exactly the entries 1 through n.",
+      "reviewer": "site-review-KPY5QesQPP1fB9OYcFGdneSj04UFbC5zwSrfYk4GgMk",
+      "scope": "The target covers the full Conjecture 3.1 including the empty case. The seven other enumerations of Table 2 and the request for a simple Boolean-permutation bijection have separate source coordinates.",
+      "source_statement": "arXiv:2309.06518v4 §3 p. 15, Conjecture 3.1 and the following sentence giving the permutation interpretation of A117106. Section 1 pp. 1–2 defines weak ascent sequences and pattern avoidance."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib.Data.Set.Card and Mathlib.Data.List.GetD. Its predicates are local definitions and use ordinary list operations. The paper supplies the identity of the permutation enumeration with A117106.",
+    "domains": "The length is any natural number. The weak ascent sequence alphabet is ℕ and each permuted list consists precisely of the distinct entries 1 through n. Both sets are finite for each length.",
+    "nonvacuity": "The all-zero list and the increasing range list lie in the two avoidance classes at every length. The weak ascent prefix bound and finite permutation alphabet make their cardinalities finite.",
+    "preparer": "site-publication-c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
+    "reviewer": "site-review-KPY5QesQPP1fB9OYcFGdneSj04UFbC5zwSrfYk4GgMk",
+    "source_sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f",
+    "target_digest": "515dc40476f1aacb1f0db5efcc251e5f5aa916297bfcc9edbb91f1850e16c4e9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Beáta Bényi",
+      "Toufik Mansour",
+      "José L. Ramírez"
+    ],
+    "locator": "§3, Conjecture 3.1, p. 15, and the following sentence giving the permutation interpretation of A117106. §1, pp. 1–2. Page 1 defines weak ascents and weak ascent sequences, including the empty word. Page 2 defines pattern avoidance and the counts w_p(n).",
+    "path": "README.md",
+    "prior_credit": "Bényi, Mansour and Ramírez posed Conjecture 3.1 and reported initial counts in Table 2. The fixed TrureTuring result proves the cardinality identity for all lengths, including zero.",
+    "revision": "c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
+    "sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f"
+  },
+  "source_digest": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f",
+  "sources": {
+    "README.md": {
+      "sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Data.List.GetD\n\n/-- Number of adjacent weak ascents in a list. -/\ndef BenyiMansourRamirez210.wasc (e : List ℕ) : ℕ :=\n  ((e.zip e.tail).filter fun q => q.1 ≤ q.2).length\n\n/-- The weak ascent condition, written with zero-based positions. -/\ndef BenyiMansourRamirez210.IsWeakAscent (e : List ℕ) : Prop :=\n  ∀ i < e.length, e.getD i 0 ≤\n    if i = 0 then 0 else 1 + BenyiMansourRamirez210.wasc (e.take i)\n\n/-- A classical occurrence of the pattern 210. -/\ndef BenyiMansourRamirez210.Contains210 (e : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j < k ∧ k < e.length ∧\n    e.getD k 0 < e.getD j 0 ∧ e.getD j 0 < e.getD i 0\n\n/-- A vincular occurrence of 2-41-3, with the entries at j and j+1 adjacent. -/\ndef BenyiMansourRamirez210.ContainsV2413 (p : List ℕ) : Prop :=\n  ∃ i j k, i < j ∧ j + 1 < k ∧ k < p.length ∧\n    p.getD (j + 1) 0 < p.getD i 0 ∧ p.getD i 0 < p.getD k 0 ∧ p.getD k 0 < p.getD j 0\n\n/-- Length-n weak ascent sequences avoiding the pattern 210. -/\ndef BenyiMansourRamirez210.weakAvoiders (n : ℕ) : Set (List ℕ) :=\n  {e | e.length = n ∧ BenyiMansourRamirez210.IsWeakAscent e ∧\n    ¬ BenyiMansourRamirez210.Contains210 e}\n\n/-- Permutations of 1 through n avoiding the vincular pattern 2-41-3. -/\ndef BenyiMansourRamirez210.permAvoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ¬ BenyiMansourRamirez210.ContainsV2413 p}\n\n/-- Bényi–Mansour–Ramírez, arXiv:2309.06518v4, Conjecture 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (BenyiMansourRamirez210.weakAvoiders n).ncard =\n    (BenyiMansourRamirez210.permAvoiders n).ncard\n",
+    "state": "preparing",
+    "target_digest": "515dc40476f1aacb1f0db5efcc251e5f5aa916297bfcc9edbb91f1850e16c4e9"
+  },
+  "target_id": "proposition"
+}

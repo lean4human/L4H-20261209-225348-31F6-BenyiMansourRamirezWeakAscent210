@@ -24,6 +24,30 @@
           "value": "该等式把规避长度为三的严格递减子序列的弱上升序列计数与半巴克斯特数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 both sets contain only the empty list. At n = 1 the lists [0] and [1] are the respective sole members. The occurrence tests have no witnesses in lengths smaller than the patterns.",
+        "correspondence": {
+          "conclusion": "For every natural-number length, the finite cardinalities of the two avoidance sets are equal, expressing the semi-Baxter enumeration identity.",
+          "correspondence": "The source uses one-based indices and Lean uses zero-based indices. Translating positions by one preserves the bounds, the preceding prefix, the relative order and the middle-pair adjacency. The next sentence after the conjecture identifies the equivalent permutation count.",
+          "definitions": "Natural-number lists encode the source words and permutations. The local definitions give the weak ascent count and condition, the classical decreasing triple, the vincular rank and adjacency requirements, and both sets of avoiders.",
+          "hypotheses": "Each list access is bounded by its length. The weak ascent list has initial entry zero when nonempty and obeys the preceding-prefix bound. Permutations have exactly the entries 1 through n.",
+          "reviewer": "site-review-KPY5QesQPP1fB9OYcFGdneSj04UFbC5zwSrfYk4GgMk",
+          "scope": "The target covers the full Conjecture 3.1 including the empty case. The seven other enumerations of Table 2 and the request for a simple Boolean-permutation bijection have separate source coordinates.",
+          "source_statement": "arXiv:2309.06518v4 §3 p. 15, Conjecture 3.1 and the following sentence giving the permutation interpretation of A117106. Section 1 pp. 1–2 defines weak ascent sequences and pattern avoidance."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib.Data.Set.Card and Mathlib.Data.List.GetD. Its predicates are local definitions and use ordinary list operations. The paper supplies the identity of the permutation enumeration with A117106.",
+        "domains": "The length is any natural number. The weak ascent sequence alphabet is ℕ and each permuted list consists precisely of the distinct entries 1 through n. Both sets are finite for each length.",
+        "evidence": {
+          "audit_sha256": "320bf96f740089eb0402b8023ffe4cd2a239f3d0ef4dc1c446e17f5f86971f78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a26b07490544a0e6ceebeaafac0bbc9d21f747d8aa8111816e32136d7f320635"
+        },
+        "nonvacuity": "The all-zero list and the increasing range list lie in the two avoidance classes at every length. The weak ascent prefix bound and finite permutation alphabet make their cardinalities finite.",
+        "preparer": "site-publication-c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
+        "reviewer": "site-review-KPY5QesQPP1fB9OYcFGdneSj04UFbC5zwSrfYk4GgMk",
+        "source_sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f",
+        "target_digest": "515dc40476f1aacb1f0db5efcc251e5f5aa916297bfcc9edbb91f1850e16c4e9"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "c7dcbbb31b844d4404a14b8f684fa0b57ccf0e00",
         "sha256": "0b6b3f0c157dc64a669e733dd29ccf7e25d88583e66266218476c4bdbbfc3d0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "515dc40476f1aacb1f0db5efcc251e5f5aa916297bfcc9edbb91f1850e16c4e9"
     }
   }
